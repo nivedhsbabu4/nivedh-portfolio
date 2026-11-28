@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivedh — Software Engineer & Creative Technologist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-palette="emerald">
+  <!-- Interactive Particle Background Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Ambient Glow Blobs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-symbol">&lt;/&gt;</span>
+        <span class="brand-text">NIVEDH<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="toggleControlsBtn" class="btn-icon" title="Customize Experience" aria-label="Open controls drawer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span class="btn-text">Customize</span>
+        </button>
+        <a href="#contact" class="btn btn-primary nav-cta">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Available for New Ventures & Engineering Roles</span>
+        </div>
+        
+        <h1 class="hero-title">
+          Architecting <span class="gradient-text">Scalable Systems</span> & Engaging Interfaces.
+        </h1>
+        
+        <p class="hero-subtitle">
+          Hi, I'm Nivedh. A Full-Stack Engineer and Systems Developer focused on building resilient cloud infrastructure, reactive web architectures, and intuitive digital products.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#projects" class="btn btn-primary">
+            <span>Explore Projects</span>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
+              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+            </svg>
+          </a>
+          <button id="heroCustomizeBtn" class="btn btn-secondary">
+            <span>Tweak 3D & Glow FX</span>
+          </button>
+        </div>
+
+        <!-- Quick Metrics -->
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <span class="metric-val">5+</span>
+            <span class="metric-label">Years of Experience</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-card">
+            <span class="metric-val">25+</span>
+            <span class="metric-label">Shipped Applications</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-card">
+            <span class="metric-val">99.9%</span>
+            <span class="metric-label">Production Reliability</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-card">
+            <span class="metric-val">100%</span>
+            <span class="metric-label">Passion & Craft</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// IDENTITY & BACKGROUND</span>
+          <h2 class="section-title">Bridging High-Performance Code with Modern Design</h2>
+          <p class="section-desc">I craft software that combines rigorous backend architecture with tactile, responsive frontends.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card tilt-card" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-glare"></div>
+            <div class="card-content">
+              <div class="card-icon">⚡</div>
+              <h3>Full-Stack Engineering</h3>
+              <p>Designing seamless end-to-end architectures from scalable microservices and database engines to responsive, accessible web clients.</p>
+            </div>
+          </div>
+
+          <div class="about-card tilt-card" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-glare"></div>
+            <div class="card-content">
+              <div class="card-icon">☁️</div>
+              <h3>Cloud & DevOps</h3>
+              <p>Automating CI/CD pipelines, container orchestration with Kubernetes, and provisioning infrastructure as code with high availability.</p>
+            </div>
+          </div>
+
+          <div class="about-card tilt-card" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-glare"></div>
+            <div class="card-content">
+              <div class="card-icon">🎨</div>
+              <h3>Interactive Experiences</h3>
+              <p>Creating micro-interactions, canvas simulations, and tactile physics-driven UI elements that make everyday tools delight users.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section with 3D Tilt Cards -->
+    <section id="projects" class="projects-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// SELECTED WORKS</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">Hover over each card to experience reactive 3D tilt, dynamic sheen, and lingering glow physics.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project Card 1 -->
+          <article class="project-card tilt-card" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-glare"></div>
+            <div class="card-inner">
+              <div class="project-header">
+                <span class="project-badge">Cloud Orchestration</span>
+                <div class="project-links">
+                  <a href="#" class="icon-link" title="Source Code">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  </a>
+                  <a href="#" class="icon-link" title="Live Preview">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">AetherOS Distributed Engine</h3>
+              <p class="project-desc">A low-latency distributed compute orchestrator featuring real-time cluster telemetry, automatic node re-balancing, and fault-tolerant mesh routing.</p>
+              <div class="project-tech">
+                <span>Go</span>
+                <span>Rust</span>
+                <span>gRPC</span>
+                <span>Kubernetes</span>
+                <span>WebSockets</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 2 -->
+          <article class="project-card tilt-card" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-glare"></div>
+            <div class="card-inner">
+              <div class="project-header">
+                <span class="project-badge">AI Platform</span>
+                <div class="project-links">
+                  <a href="#" class="icon-link" title="Source Code">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  </a>
+                  <a href="#" class="icon-link" title="Live Preview">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">Hyperion Observability Suite</h3>
+              <p class="project-desc">High-throughput event ingest and anomaly detection platform processing over 50,000 events/sec with sub-second OLAP queries and automated alert triage.</p>
+              <div class="project-tech">
+                <span>TypeScript</span>
+                <span>Next.js</span>
+                <span>ClickHouse</span>
+                <span>Kafka</span>
+                <span>Tailwind</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 3 -->
+          <article class="project-card tilt-card" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-glare"></div>
+            <div class="card-inner">
+              <div class="project-header">
+                <span class="project-badge">Visual Workflow</span>
+                <div class="project-links">
+                  <a href="#" class="icon-link" title="Source Code">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  </a>
+                  <a href="#" class="icon-link" title="Live Preview">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">NeuralCanvas Studio</h3>
+              <p class="project-desc">Infinite multi-modal canvas for AI prompt engineering, agent orchestration, and real-time collaborative model fine-tuning with WebGL acceleration.</p>
+              <div class="project-tech">
+                <span>React</span>
+                <span>WebGL</span>
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>Redis</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 4 -->
+          <article class="project-card tilt-card" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-glare"></div>
+            <div class="card-inner">
+              <div class="project-header">
+                <span class="project-badge">FinTech Core</span>
+                <div class="project-links">
+                  <a href="#" class="icon-link" title="Source Code">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  </a>
+                  <a href="#" class="icon-link" title="Live Preview">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">Nexus Ledger Infrastructure</h3>
+              <p class="project-desc">ACID-compliant double-entry ledger handling secure multi-currency transaction settlements with cryptographic verification and zero-downtime upgrades.</p>
+              <div class="project-tech">
+                <span>Go</span>
+                <span>PostgreSQL</span>
+                <span>Docker</span>
+                <span>AWS ECS</span>
+                <span>Terraform</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// TECHNICAL CAPABILITIES</span>
+          <h2 class="section-title">Skills & Technologies</h2>
+          <p class="section-desc">A curated set of tools and technologies I use to build production-grade software.</p>
+        </div>
+
+        <div class="skills-wrapper">
+          <div class="skill-category tilt-card" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-glare"></div>
+            <div class="category-header">
+              <span class="cat-icon">⚡</span>
+              <h3>Frontend & UI</h3>
+            </div>
+            <div class="skills-tags">
+              <span class="skill-tag">TypeScript</span>
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">Next.js</span>
+              <span class="skill-tag">Tailwind CSS</span>
+              <span class="skill-tag">WebGL / Three.js</span>
+              <span class="skill-tag">HTML5 / CSS3</span>
+            </div>
+          </div>
+
+          <div class="skill-category tilt-card" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-glare"></div>
+            <div class="category-header">
+              <span class="cat-icon">⚙️</span>
+              <h3>Backend & Systems</h3>
+            </div>
+            <div class="skills-tags">
+              <span class="skill-tag">Go (Golang)</span>
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">PostgreSQL</span>
+              <span class="skill-tag">Redis</span>
+              <span class="skill-tag">gRPC & REST</span>
+            </div>
+          </div>
+
+          <div class="skill-category tilt-card" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-glare"></div>
+            <div class="category-header">
+              <span class="cat-icon">🚀</span>
+              <h3>DevOps & Cloud</h3>
+            </div>
+            <div class="skills-tags">
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">Kubernetes</span>
+              <span class="skill-tag">AWS & GCP</span>
+              <span class="skill-tag">CI/CD Workflows</span>
+              <span class="skill-tag">Terraform</span>
+              <span class="skill-tag">Linux Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section-padding">
+      <div class="container contact-container">
+        <div class="contact-card tilt-card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-glare"></div>
+          <div class="contact-content">
+            <span class="section-tag">// GET IN TOUCH</span>
+            <h2 class="contact-title">Let's build something remarkable together.</h2>
+            <p class="contact-desc">
+              Whether you have an upcoming project, are looking for an engineer to join your team, or simply want to chat about tech, feel free to reach out.
+            </p>
+            <div class="contact-actions">
+              <a href="mailto:nivedh@example.com" class="btn btn-primary">Say Hello via Email</a>
+              <div class="social-links">
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="social-btn" title="GitHub">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="social-btn" title="LinkedIn">LinkedIn</a>
+                <a href="https://twitter.com" target="_blank" rel="noreferrer" class="social-btn" title="Twitter / X">Twitter</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Nivedh. Built with craft, performance, and attention to detail.</p>
+      <button id="footerControlsBtn" class="footer-btn">Customize View</button>
+    </div>
+  </footer>
+
+  <!-- Drawer Backdrop Overlay -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- Controls Drawer Sidebar (Matches user's exact input format) -->
+  <aside class="controls-drawer" id="controlsDrawer" aria-label="Interactive Controls">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <div class="drawer-icon">🎛️</div>
+        <div>
+          <h2 class="drawer-title">Customization Studio</h2>
+          <p class="drawer-subtitle">Tweak 3D physics & aura aesthetics</p>
+        </div>
+      </div>
+      <button class="drawer-close" id="closeDrawerBtn" aria-label="Close controls">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Input 1: Spotlight Effect Toggle -->
+      <div class="field-group">
+        <div class="field-header">
+          <label>Interactive Spotlight</label>
+          <span class="badge-status" id="spotlightStatusDisplay">Active</span>
+        </div>
+        <p class="field-hint">Follows your cursor across interactive cards.</p>
+        <div class="toggle-wrapper">
+          <input type="checkbox" id="spotlightToggle" class="toggle-checkbox" checked />
+          <label for="spotlightToggle" class="toggle-label"></label>
+        </div>
+      </div>
+
+      <!-- Input 2: Background Particles Toggle -->
+      <div class="field-group">
+        <div class="field-header">
+          <label>Canvas Fluid Particles</label>
+          <span class="badge-status" id="particlesStatusDisplay">Active</span>
+        </div>
+        <p class="field-hint">Ambient particle web reacting to pointer physics.</p>
+        <div class="toggle-wrapper">
+          <input type="checkbox" id="particlesToggle" class="toggle-checkbox" checked />
+          <label for="particlesToggle" class="toggle-label"></label>
+        </div>
+      </div>
+
+      <!-- Input 3: Card Glare Reflection Toggle -->
+      <div class="field-group">
+        <div class="field-header">
+          <label>Dynamic Specular Glare</label>
+          <span class="badge-status" id="glareStatusDisplay">Active</span>
+        </div>
+        <p class="field-hint">Simulates glass sheen reflecting light source.</p>
+        <div class="toggle-wrapper">
+          <input type="checkbox" id="glareToggle" class="toggle-checkbox" checked />
+          <label for="glareToggle" class="toggle-label"></label>
+        </div>
+      </div>
+
+      <!-- Input 4: Glow Radius Slider -->
+      <div class="field-group">
+        <div class="slider-header">
+          <label for="radiusSlider">Glow Aura Radius</label>
+          <span id="radiusValDisplay">350px</span>
+        </div>
+        <input type="range" id="radiusSlider" min="150" max="600" step="10" value="350" />
+      </div>
+
+      <!-- Input 5: Palette Selection (Swatches specified by user) -->
+      <div class="field-group">
+        <label>Accent Color Palette</label>
+        <p class="field-hint">Select a signature hue for cards, glows, and badges.</p>
+        <div class="palette-grid">
+          <button class="palette-swatch active" data-palette="emerald" title="Cyber Emerald & Cyan">
+            <span style="background: linear-gradient(135deg, #10b981, #06b6d4);"></span>
+            <em>Emerald</em>
+          </button>
+          <button class="palette-swatch" data-palette="amber" title="Golden Honey & Amber">
+            <span style="background: linear-gradient(135deg, #f59e0b, #fbbf24);"></span>
+            <em>Amber</em>
+          </button>
+          <button class="palette-swatch" data-palette="coral" title="Crimson Coral">
+            <span style="background: linear-gradient(135deg, #ef4444, #ff7043);"></span>
+            <em>Coral</em>
+          </button>
+          <button class="palette-swatch" data-palette="electric" title="Electric Azure">
+            <span style="background: linear-gradient(135deg, #0284c7, #6366f1);"></span>
+            <em>Azure</em>
+          </button>
+          <button class="palette-swatch" data-palette="monochrome" title="Obsidian Charcoal">
+            <span style="background: linear-gradient(135deg, #0f172a, #475569);"></span>
+            <em>Charcoal</em>
+          </button>
+        </div>
+      </div>
+
+      <!-- Input 6: Linger Duration & Glow Radius Sliders (User's exact code snippet) -->
+      <div class="field-group">
+        <div class="slider-header">
+          <label for="decaySlider">Color Linger Duration</label>
+          <span id="decayValDisplay">2.5s</span>
+        </div>
+        <input type="range" id="decaySlider" min="1.0" max="5.0" step="0.2" value="2.5" />
+      </div>
+      <div class="field-group">
+        <div class="slider-header">
+          <label for="tiltSlider">3D Tilt Intensity</label>
+          <span id="tiltValDisplay">Normal</span>
+        </div>
+        <input type="range" id="tiltSlider" min="0.2" max="2.0" step="0.1" value="1.0" />
+      </div>
+
+      <div class="field-group drawer-actions">
+        <button id="resetDefaultsBtn" class="btn btn-secondary full-width">Reset Defaults</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
