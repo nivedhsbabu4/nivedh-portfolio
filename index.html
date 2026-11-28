@@ -447,7 +447,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      margin-bottom: clamp(-3.2rem, -7.5vw, -6.75rem);
+      margin-bottom: clamp(-5.2rem, -10.5vw, -9.2rem);
       position: relative;
       z-index: 1;
     }
@@ -456,9 +456,9 @@
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.92fr) minmax(180px, 0.62fr);
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.15fr) minmax(180px, 0.58fr);
       align-items: end;
-      gap: clamp(1.75rem, 3.8vw, 3.25rem);
+      gap: clamp(1.5rem, 3.2vw, 2.75rem);
     }
 
     /* Left Column */
@@ -579,13 +579,46 @@
       z-index: 2;
     }
 
+    /* Borderless, seamlessly masked portrait mode */
+    .portrait-frame--masked {
+      max-width: 500px;
+      aspect-ratio: 1 / 1;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .portrait-frame--masked::before {
+      content: "";
+      position: absolute;
+      inset: -6% -8% 4% -8%;
+      background:
+        radial-gradient(58% 55% at 50% 42%, rgba(139, 92, 246, 0.28) 0%, rgba(59, 130, 246, 0.14) 48%, transparent 76%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .portrait-frame--masked::after {
+      display: none;
+    }
+
     .portrait-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      object-fit: contain;
+      object-position: center bottom;
       position: relative;
       z-index: 1;
+      -webkit-mask-image:
+        radial-gradient(92% 90% at 50% 42%, #000 58%, rgba(0, 0, 0, 0.65) 78%, transparent 98%),
+        linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.45) 84%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(92% 90% at 50% 42%, #000 58%, rgba(0, 0, 0, 0.65) 78%, transparent 98%),
+        linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.45) 84%, transparent 100%);
+      mask-composite: intersect;
     }
 
     .portrait-fallback {
@@ -719,7 +752,10 @@
         grid-row: auto;
       }
       .portrait-frame {
-        max-width: 320px;
+        max-width: 340px;
+      }
+      .portrait-frame--masked {
+        max-width: 380px;
       }
       .hero-stats-col {
         flex-direction: column;
@@ -764,6 +800,7 @@
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
       padding: 1.5rem;
+      min-height: var(--project-card-min-h, 290px);
       display: flex;
       flex-direction: column;
       gap: 1rem;
@@ -817,6 +854,25 @@
       border-color: var(--accent-violet-soft);
     }
 
+    .project-badge-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .project-badge-link:hover {
+      border-color: var(--accent-violet-soft);
+      color: var(--accent-violet-soft);
+      background: var(--bg-surface-hover);
+    }
+
     .project-title {
       font-family: var(--font-display);
       font-size: 1.6rem;
@@ -830,6 +886,15 @@
       color: var(--text-secondary);
       font-size: 0.9rem;
       line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .project-card.is-expanded .project-teaser,
+    .project-card.is-expanded .project-preview-chips {
+      display: none;
     }
 
     .chip-row {
@@ -1449,6 +1514,235 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* ==========================================================================
+       RESUME VIEWER MODAL & PRINT SHEET
+       ========================================================================== */
+    .resume-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .resume-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 6, 12, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 2.25rem);
+      overflow-y: auto;
+    }
+
+    .resume-modal.is-open {
+      display: flex;
+    }
+
+    .resume-modal-panel {
+      width: 100%;
+      max-width: 860px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      margin-block: auto;
+    }
+
+    .resume-modal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+    }
+
+    .resume-modal-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .resume-modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .resume-sheet-wrap {
+      padding: clamp(1rem, 3vw, 2rem);
+      background: var(--bg-base);
+    }
+
+    .resume-sheet {
+      background: #ffffff;
+      color: #111827;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      border-radius: 6px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+    }
+
+    .rs-header {
+      border-bottom: 2px solid #111827;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .rs-name {
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: #0b0f19;
+    }
+
+    .rs-role {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #5b21b6;
+      margin-top: 0.25rem;
+    }
+
+    .rs-contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.9rem;
+      font-size: 0.8rem;
+      color: #374151;
+      max-width: 340px;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 640px) {
+      .rs-contact-list {
+        justify-content: flex-start;
+      }
+    }
+
+    .rs-section {
+      margin-bottom: 1rem;
+    }
+
+    .rs-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .rs-section-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5b21b6;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 0.25rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .rs-text {
+      font-size: 0.86rem;
+      color: #1f2937;
+    }
+
+    .rs-item {
+      margin-bottom: 0.6rem;
+    }
+
+    .rs-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .rs-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .rs-item-meta {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    .rs-item-sub {
+      font-size: 0.83rem;
+      color: #374151;
+    }
+
+    .rs-list {
+      margin-top: 0.2rem;
+      padding-left: 1.1rem;
+      list-style: disc;
+      font-size: 0.82rem;
+      color: #374151;
+    }
+
+    .rs-skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem 1.25rem;
+      font-size: 0.83rem;
+      color: #1f2937;
+    }
+
+    @media (max-width: 600px) {
+      .rs-skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .skip-link,
+      .ambient-backdrop,
+      .site-header,
+      .mobile-drawer,
+      main,
+      .site-footer,
+      .resume-modal-bar {
+        display: none !important;
+      }
+      .resume-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .resume-modal-panel,
+      .resume-sheet-wrap,
+      .resume-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1526,6 +1820,16 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
+  <!-- Interactive Resume Viewer Modal -->
+  <div
+    class="resume-modal"
+    id="resume-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resume-modal-title"
+    aria-hidden="true"
+  ></div>
+
   <script>
     /* ==========================================================================
        PORTFOLIO DATA — EDIT EVERYTHING HERE
@@ -1535,15 +1839,15 @@
       profile: {
         name: "Nivedh S Babu",
         // Used for the stacked condensed hero name lines
-        nameLines: ["Nivedh", "S Babu"],
+        nameLines: ["Nivedh"],
         initials: "NSB",
         greeting: "Hello, I'm",
         heroWordmark: "PORTFOLIO",
         title: "Full Stack Developer | MCA Student",
         location: "Kollam, Kerala, India",
-        // Path to your portrait image (e.g., "./assets/portrait.jpg").
+        // Path to your portrait image (e.g., "./assets/portrait.png").
         // Leave "" or if file is missing, it falls back cleanly to your initials.
-        photo: "",
+        photo: "./assets/portrait.png",
         photoAlt: "Portrait of Nivedh S Babu",
         heroIntro:
           "I am an MCA student with a BCA background and a strong interest in full stack development and emerging technologies.",
@@ -1556,7 +1860,7 @@
       // Hero right-column stats (only verified facts)
       heroStats: [
         { value: "7.94", label: "BCA CGPA" },
-        { value: "3 Months", label: "Cyber Security Internship" },
+        { value: "6 Months", label: "Cyber Security Internship" },
         { value: "5", label: "Project Areas" }
       ],
 
@@ -1564,9 +1868,21 @@
       projects: [
         {
           title: "KAVACH",
-          overview: "",
+          overview:
+            "A soldier-centric digital health wallet that keeps medical records, treatment history, and rehabilitation details connected throughout a soldier’s service and retirement. It enables secure access to healthcare information across postings and hospitals while ensuring privacy through role-based access and controlled sharing.",
           problemStatement: "",
-          technologies: [],
+          technologies: [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Python",
+            "Node.js",
+            "Express.js",
+            "PostgreSQL",
+            "REST API",
+            "JWT",
+            "AES-256 Encryption"
+          ],
           keyFeatures: [],
           algorithms: [],
           contribution: "",
@@ -1574,8 +1890,9 @@
           demoUrl: ""
         },
         {
-          title: "Koshys Hostel Management System (KHMS)",
-          overview: "",
+          title: "Hostel Management System",
+          overview:
+            "Web-based hostel management system featuring student and admin dashboards, room booking, fee management, complaints, cleaning requests, and visitor management.",
           problemStatement: "",
           technologies: ["PHP", "MySQL", "HTML", "CSS"],
           keyFeatures: [
@@ -1593,7 +1910,8 @@
         },
         {
           title: "ScholarHub",
-          overview: "",
+          overview:
+            "Backend application developed with Python, Django, Django REST Framework, and JWT Authentication.",
           problemStatement: "",
           technologies: ["Python", "Django", "Django REST Framework", "JWT Authentication"],
           keyFeatures: [],
@@ -1604,7 +1922,8 @@
         },
         {
           title: "BuildMart",
-          overview: "",
+          overview:
+            "Web application built with Python and Django featuring product management, shopping cart, orders, and user management.",
           problemStatement: "",
           technologies: ["Python", "Django"],
           keyFeatures: [
@@ -1620,7 +1939,8 @@
         },
         {
           title: "Machine Learning Mini Projects",
-          overview: "",
+          overview:
+            "Collection of machine learning mini projects built using Python, Pandas, NumPy, and Scikit-learn.",
           problemStatement: "",
           technologies: ["Python", "Pandas", "NumPy", "Scikit-learn"],
           keyFeatures: [],
@@ -1679,7 +1999,7 @@
           domain: "Cyber Security",
           organization: "EduPhoenix Solutions",
           location: "Ganganagar, Bangalore",
-          duration: "3 months",
+          duration: "6 months",
           outcome: "Certificate received"
         }
       ],
@@ -1694,11 +2014,11 @@
       ],
 
       resume: {
-        // Path to your PDF resume (e.g., "./assets/Nivedh_S_Babu_Resume.pdf").
-        // Leave "" to automatically show "Request resume" (opens pre-filled email).
+        // Optional path to a custom PDF resume (e.g., "./assets/Nivedh_S_Babu_Resume.pdf").
+        // Even when left "", visitors can take a look at your formatted resume or download/save it as PDF.
         file: "",
         description:
-          "Download or request a copy of my latest resume detailing my education, projects, and technical stack."
+          "Take a look at my resume directly on this page or download a copy detailing my education, projects, and technical stack."
       },
 
       contact: {
@@ -1804,9 +2124,13 @@
 
       const photoSrc = cleanUrl(p.photo);
       const portraitHTML = `
-        <div class="portrait-frame">
+        <div class="portrait-frame${photoSrc ? " portrait-frame--masked" : ""}" id="portrait-frame">
           <div class="portrait-fallback" id="portrait-fallback" ${photoSrc ? 'style="display:none;"' : ""}>
             <div class="portrait-monogram" aria-hidden="true">${escapeHTML(p.initials || "NSB")}</div>
+            <div class="portrait-meta-tag">
+              <span>${escapeHTML(p.name)}</span>
+              ${hasText(p.location) ? `<span>${escapeHTML(p.location)}</span>` : ""}
+            </div>
           </div>
           ${
             photoSrc
@@ -1818,10 +2142,6 @@
                 />`
               : ""
           }
-          <div class="portrait-meta-tag">
-            <span>${escapeHTML(p.name)}</span>
-            ${hasText(p.location) ? `<span>${escapeHTML(p.location)}</span>` : ""}
-          </div>
         </div>
       `;
 
@@ -1870,10 +2190,12 @@
 
       // Graceful fallback to initials if local photo file is missing or fails to load
       const img = document.getElementById("portrait-img");
+      const frame = document.getElementById("portrait-frame");
       const fallback = document.getElementById("portrait-fallback");
       if (img && fallback) {
         img.addEventListener("error", function () {
           img.style.display = "none";
+          if (frame) frame.classList.remove("portrait-frame--masked");
           fallback.style.display = "flex";
         });
       }
@@ -1914,7 +2236,7 @@
                 <div class="project-quick-links">
                   ${
                     github
-                      ? `<a href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="${escapeHTML(proj.title)} GitHub repository" title="GitHub">${ICONS.github}</a>`
+                      ? `<a href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer" class="project-badge-link" aria-label="${escapeHTML(proj.title)} GitHub repository" title="View on GitHub">${ICONS.github}<span>GitHub</span></a>`
                       : ""
                   }
                   ${
@@ -2011,7 +2333,7 @@
           }
 
           const previewChips = techs.length
-            ? `<div class="chip-row">${techs
+            ? `<div class="chip-row project-preview-chips">${techs
                 .slice(0, 4)
                 .map((t) => `<span class="chip">${escapeHTML(t)}</span>`)
                 .join("")}</div>`
@@ -2087,6 +2409,26 @@
           }
         });
       });
+
+      function syncProjectCardHeights() {
+        const grid = section.querySelector(".projects-grid");
+        const cards = Array.from(section.querySelectorAll("[data-project-card]"));
+        if (!grid || !cards.length) return;
+        if (cards.some((c) => c.classList.contains("is-expanded"))) return;
+
+        // Reset custom min-height before measuring natural collapsed heights
+        grid.style.removeProperty("--project-card-min-h");
+        const maxH = Math.max(...cards.map((c) => Math.ceil(c.getBoundingClientRect().height)));
+        if (maxH > 0) {
+          grid.style.setProperty("--project-card-min-h", `${maxH}px`);
+        }
+      }
+
+      syncProjectCardHeights();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncProjectCardHeights);
+      }
+      window.addEventListener("resize", syncProjectCardHeights);
     }
 
     function renderEducationAndSkills() {
@@ -2304,31 +2646,19 @@
 
     function renderResume() {
       const section = document.getElementById("resume");
+      const modal = document.getElementById("resume-modal");
       const resumeFile = cleanUrl(DATA.resume && DATA.resume.file);
-      const email = hasText(DATA.contact && DATA.contact.email) ? DATA.contact.email.trim() : "";
 
-      if (!resumeFile && !email) {
-        section.style.display = "none";
-        return;
-      }
-
-      const mailtoHref = email
-        ? `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(
-            `Resume Request — ${DATA.profile.name || "Portfolio"}`
-          )}&body=${encodeURIComponent(
-            `Hi ${DATA.profile.name || ""},\n\nI visited your portfolio and would like to request a copy of your resume.\n\nBest regards,`
-          )}`
-        : "";
-
-      const buttonHTML = resumeFile
-        ? `<a href="${escapeHTML(resumeFile)}" target="_blank" rel="noopener noreferrer" download class="btn btn-primary">
+      const viewBtnLabel = "Take a look";
+      const downloadBtnHTML = resumeFile
+        ? `<a href="${escapeHTML(resumeFile)}" target="_blank" rel="noopener noreferrer" download class="btn btn-outline">
             ${ICONS.fileText}
             <span>Download resume</span>
            </a>`
-        : `<a href="${escapeHTML(mailtoHref)}" class="btn btn-primary">
-            ${ICONS.mail}
-            <span>Request resume</span>
-           </a>`;
+        : `<button type="button" class="btn btn-outline" id="download-resume-btn">
+            ${ICONS.fileText}
+            <span>Download resume</span>
+           </button>`;
 
       section.innerHTML = `
         <div class="container">
@@ -2342,10 +2672,262 @@
                   : ""
               }
             </div>
-            <div>${buttonHTML}</div>
+            <div class="resume-actions">
+              <button type="button" class="btn btn-primary" id="view-resume-btn">
+                ${ICONS.fileText}
+                <span>${viewBtnLabel}</span>
+              </button>
+              ${downloadBtnHTML}
+            </div>
           </div>
         </div>
       `;
+
+      // Build clean printable/viewable resume sheet strictly from DATA
+      const p = DATA.profile || {};
+      const c = DATA.contact || {};
+      const contactBits = [
+        hasText(c.location) ? c.location : "",
+        hasText(c.email) ? c.email : "",
+        hasText(c.phone) ? c.phone : "",
+        cleanUrl(c.linkedin) ? c.linkedin.replace(/^https?:\/\/(www\.)?/i, "") : "",
+        cleanUrl(c.github) ? c.github.replace(/^https?:\/\/(www\.)?/i, "") : ""
+      ].filter(Boolean);
+
+      const eduHTML = (DATA.education || [])
+        .filter((e) => hasText(e.degree) || hasText(e.institution))
+        .map(
+          (e) => `
+          <div class="rs-item">
+            <div class="rs-item-head">
+              <span>${escapeHTML([e.degree, e.institution].filter(hasText).join(" — "))}</span>
+              <span class="rs-item-meta">${escapeHTML([e.period, e.status, e.score].filter(hasText).join(" · "))}</span>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      const skillsHTML = (DATA.skills || [])
+        .filter((s) => hasText(s.category) && hasItems(s.items))
+        .map(
+          (s) =>
+            `<div><strong>${escapeHTML(s.category)}:</strong> ${escapeHTML(s.items.filter(hasText).join(", "))}</div>`
+        )
+        .join("");
+
+      const projectsHTML = (DATA.projects || [])
+        .filter((proj) => hasText(proj.title))
+        .map((proj) => {
+          const stack = (proj.technologies || []).filter(hasText).join(", ");
+          const features = (proj.keyFeatures || []).filter(hasText);
+          return `
+            <div class="rs-item">
+              <div class="rs-item-head">
+                <span>${escapeHTML(proj.title)}</span>
+                ${stack ? `<span class="rs-item-meta">${escapeHTML(stack)}</span>` : ""}
+              </div>
+              ${hasText(proj.overview) ? `<p class="rs-item-sub">${escapeHTML(proj.overview)}</p>` : ""}
+              ${
+                features.length
+                  ? `<ul class="rs-list"><li>Features: ${escapeHTML(features.join(", "))}</li></ul>`
+                  : ""
+              }
+            </div>`;
+        })
+        .join("");
+
+      const internshipsHTML = (DATA.internships || [])
+        .filter((i) => hasText(i.organization) || hasText(i.domain))
+        .map(
+          (i) => `
+          <div class="rs-item">
+            <div class="rs-item-head">
+              <span>${escapeHTML([i.domain, i.organization].filter(hasText).join(" — "))}</span>
+              <span class="rs-item-meta">${escapeHTML([i.location, i.duration].filter(hasText).join(" · "))}</span>
+            </div>
+            ${hasText(i.outcome) ? `<p class="rs-item-sub">${escapeHTML(i.outcome)}</p>` : ""}
+          </div>`
+        )
+        .join("");
+
+      const certsHTML = (DATA.certifications || [])
+        .filter((cert) => hasText(cert.title))
+        .map(
+          (cert) => `
+          <div class="rs-item">
+            <div class="rs-item-head">
+              <span>${escapeHTML(cert.title)}</span>
+              ${hasText(cert.issuer) ? `<span class="rs-item-meta">${escapeHTML(cert.issuer)}</span>` : ""}
+            </div>
+          </div>`
+        )
+        .join("");
+
+      const strengthsList = (DATA.strengths || []).filter(hasText).join(", ");
+
+      modal.innerHTML = `
+        <div class="resume-modal-panel">
+          <div class="resume-modal-bar">
+            <span class="resume-modal-title" id="resume-modal-title">${escapeHTML(p.name || "Resume")} — Curriculum Vitae</span>
+            <div class="resume-modal-controls">
+              ${
+                resumeFile
+                  ? `<a href="${escapeHTML(resumeFile)}" target="_blank" rel="noopener noreferrer" download class="btn btn-primary btn-sm">${ICONS.fileText}<span>Download PDF</span></a>`
+                  : `<button type="button" class="btn btn-primary btn-sm" id="modal-print-resume">${ICONS.fileText}<span>Download / Save PDF</span></button>`
+              }
+              <button type="button" class="btn btn-outline btn-sm" id="close-resume-modal" aria-label="Close resume preview">Close</button>
+            </div>
+          </div>
+          <div class="resume-sheet-wrap">
+            <article class="resume-sheet" id="resume-sheet">
+              <header class="rs-header">
+                <div>
+                  <h3 class="rs-name">${escapeHTML(p.name || "")}</h3>
+                  ${hasText(p.title) ? `<div class="rs-role">${escapeHTML(p.title)}</div>` : ""}
+                </div>
+                <div class="rs-contact-list">
+                  ${contactBits.map((bit) => `<span>${escapeHTML(bit)}</span>`).join("")}
+                </div>
+              </header>
+
+              ${
+                hasText(p.summary)
+                  ? `<section class="rs-section">
+                      <h4 class="rs-section-title">Summary</h4>
+                      <p class="rs-text">${escapeHTML(p.summary)}</p>
+                    </section>`
+                  : ""
+              }
+
+              ${
+                hasText(p.careerObjective)
+                  ? `<section class="rs-section">
+                      <h4 class="rs-section-title">Career Objective</h4>
+                      <p class="rs-text">${escapeHTML(p.careerObjective)}</p>
+                    </section>`
+                  : ""
+              }
+
+              ${
+                eduHTML
+                  ? `<section class="rs-section">
+                      <h4 class="rs-section-title">Education</h4>
+                      ${eduHTML}
+                    </section>`
+                  : ""
+              }
+
+              ${
+                skillsHTML
+                  ? `<section class="rs-section">
+                      <h4 class="rs-section-title">Technical Skills</h4>
+                      <div class="rs-skills-grid">${skillsHTML}</div>
+                    </section>`
+                  : ""
+              }
+
+              ${
+                projectsHTML
+                  ? `<section class="rs-section">
+                      <h4 class="rs-section-title">Projects</h4>
+                      ${projectsHTML}
+                    </section>`
+                  : ""
+              }
+
+              ${
+                internshipsHTML
+                  ? `<section class="rs-section">
+                      <h4 class="rs-section-title">Internship</h4>
+                      ${internshipsHTML}
+                    </section>`
+                  : ""
+              }
+
+              ${
+                certsHTML
+                  ? `<section class="rs-section">
+                      <h4 class="rs-section-title">Certifications</h4>
+                      ${certsHTML}
+                    </section>`
+                  : ""
+              }
+
+              ${
+                strengthsList
+                  ? `<section class="rs-section">
+                      <h4 class="rs-section-title">Personal Strengths</h4>
+                      <p class="rs-text">${escapeHTML(strengthsList)}</p>
+                    </section>`
+                  : ""
+              }
+            </article>
+          </div>
+        </div>
+      `;
+
+      let lastTrigger = null;
+
+      function openResumeModal(triggerEl) {
+        lastTrigger = triggerEl || document.getElementById("view-resume-btn");
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        const closeBtn = document.getElementById("close-resume-modal");
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeResumeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      const viewBtn = document.getElementById("view-resume-btn");
+      if (viewBtn) {
+        viewBtn.addEventListener("click", function () {
+          if (resumeFile) {
+            window.open(resumeFile, "_blank", "noopener,noreferrer");
+          } else {
+            openResumeModal(viewBtn);
+          }
+        });
+      }
+
+      const downloadBtn = document.getElementById("download-resume-btn");
+      if (downloadBtn) {
+        downloadBtn.addEventListener("click", function () {
+          openResumeModal(downloadBtn);
+          setTimeout(function () {
+            window.print();
+          }, 120);
+        });
+      }
+
+      const modalPrintBtn = document.getElementById("modal-print-resume");
+      if (modalPrintBtn) {
+        modalPrintBtn.addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      const closeBtn = document.getElementById("close-resume-modal");
+      if (closeBtn) {
+        closeBtn.addEventListener("click", closeResumeModal);
+      }
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+          closeResumeModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeResumeModal();
+        }
+      });
     }
 
     function renderContact() {
